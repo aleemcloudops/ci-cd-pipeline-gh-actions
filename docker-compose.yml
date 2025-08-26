@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: easyfood-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      # Mount SQLite DB file into container
+      - ./backend/easyfood.db:/app/easyfood.db
+    image: your-dockerhub-username/easyfood-backend:latest
+
+  frontend:
+    build: ./frontend
+    container_name: easyfood-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    image: your-dockerhub-username/easyfood-frontend:latest
